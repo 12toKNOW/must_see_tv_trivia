@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Must See TV Comedies — Trivia Challenge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Special+Elite&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ======= RESET & BASE ======= */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    /* Unified palette — cream paper, deep navy, warm amber accent */
+    --bg: #f4ebd6;          /* cream / memo paper */
+    --bg-card: #ffffff;
+    --ink: #1a2238;         /* deep navy */
+    --ink-soft: #4a5377;
+    --accent: #e8a33d;      /* warm amber */
+    --accent-dark: #c98620;
+    --line: #1a2238;
+    --line-soft: #c9bf9e;
+
+    /* Show colors (used on pills + accents) */
+    --seinfeld: #c83737;    /* New York red */
+    --friends: #f5c842;     /* title-card yellow */
+    --office: #d97834;      /* warm dunder orange */
+    --parks: #2d6a3e;       /* national parks green */
+
+    /* Difficulty */
+    --easy: #3a7d44;
+    --medium: #c98620;
+    --hard: #b13a3a;
+  }
+
+  html, body { background: var(--bg); color: var(--ink); font-family: 'Source Sans 3', system-ui, sans-serif; line-height: 1.55; }
+  body { min-height: 100vh; padding: 32px 20px 60px; }
+
+  /* ======= LAYOUT ======= */
+  .container { max-width: 760px; margin: 0 auto; }
+
+  /* ======= HEADER ======= */
+  header { text-align: center; margin-bottom: 36px; padding-bottom: 28px; border-bottom: 3px double var(--ink); }
+  .eyebrow {
+    font-family: 'Special Elite', monospace;
+    font-size: 13px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(40px, 8vw, 72px);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  h1 .amp { color: var(--accent); }
+  .subtitle {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(18px, 3vw, 22px);
+    letter-spacing: 0.18em;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+  .tagline { font-size: 16px; color: var(--ink-soft); max-width: 560px; margin: 0 auto; }
+
+  /* Show roster — small visual nod to all four shows in header */
+  .roster {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 18px;
+  }
+  .roster .show-chip {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    padding: 6px 14px;
+    border: 2px solid;
+    border-radius: 24px;
+    color: #fff;
+  }
+  .roster .seinfeld { background: var(--seinfeld); border-color: var(--seinfeld); }
+  .roster .friends { background: var(--friends); border-color: var(--friends); color: var(--ink); }
+  .roster .office { background: var(--office); border-color: var(--office); }
+  .roster .parks { background: var(--parks); border-color: var(--parks); }
+
+  /* ======= INTRO PANEL ======= */
+  .intro {
+    background: var(--bg-card);
+    border: 3px solid var(--ink);
+    border-radius: 4px;
+    padding: 32px;
+    box-shadow: 6px 6px 0 var(--ink);
+    margin-bottom: 32px;
+  }
+  .intro h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .intro p { margin-bottom: 14px; font-size: 16px; }
+  .rules {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    margin-bottom: 14px;
+  }
+  .rule {
+    background: #fffaf0;
+    border: 2px solid var(--ink);
+    padding: 10px 16px;
+    border-radius: 4px;
+    text-align: center;
+    min-width: 110px;
+  }
+  .rule .pts {
+    display: block;
+    font-family: 'Anton', sans-serif;
+    font-size: 28px;
+    line-height: 1;
+  }
+  .rule.easy .pts { color: var(--easy); }
+  .rule.medium .pts { color: var(--medium); }
+  .rule.hard .pts { color: var(--hard); }
+  .rule .label {
+    display: block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    margin-top: 4px;
+  }
+  .max-score {
+    text-align: center;
+    margin-top: 8px;
+    font-family: 'Special Elite', monospace;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  .start-btn {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--bg);
+    border: none;
+    padding: 16px 36px;
+    font-family: 'Anton', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: transform 0.15s, background 0.15s;
+    margin-top: 14px;
+  }
+  .start-btn:hover { background: var(--accent-dark); transform: translateY(-2px); }
+
+  /* ======= SCORE BAR ======= */
+  .scorebar {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 14px 20px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 10px;
+    z-index: 10;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+  }
+  .scorebar .meta {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.1em;
+  }
+  .scorebar .points { color: var(--accent); font-weight: 700; }
+  .progress {
+    flex: 1;
+    height: 8px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 4px;
+    overflow: hidden;
+    min-width: 140px;
+  }
+  .progress span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    width: 0;
+    transition: width 0.3s;
+  }
+
+  /* ======= QUESTION CARD ======= */
+  .quiz-area { display: none; }
+  .quiz-area.active { display: block; }
+
+  .qcard {
+    background: var(--bg-card);
+    border: 3px solid var(--ink);
+    border-radius: 4px;
+    padding: 30px;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .qheader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .qnum {
+    font-family: 'Special Elite', monospace;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    padding: 5px 12px;
+    border-radius: 16px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .pill.seinfeld { background: var(--seinfeld); }
+  .pill.friends { background: var(--friends); color: var(--ink); }
+  .pill.office { background: var(--office); }
+  .pill.parks { background: var(--parks); }
+  .pill.easy { background: var(--easy); }
+  .pill.medium { background: var(--medium); }
+  .pill.hard { background: var(--hard); }
+
+  .qtext {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 22px;
+    color: var(--ink);
+  }
+
+  .choices { display: flex; flex-direction: column; gap: 10px; }
+  .choice {
+    background: #fffaf0;
+    border: 2px solid var(--ink);
+    padding: 14px 18px;
+    border-radius: 4px;
+    text-align: left;
+    cursor: pointer;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 17px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+  }
+  .choice:hover:not(.locked) {
+    background: var(--accent);
+    color: #fff;
+    transform: translateX(2px);
+    box-shadow: -2px 2px 0 var(--ink);
+  }
+  .choice .marker {
+    width: 32px;
+    height: 32px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Anton', sans-serif;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .choice.correct { background: var(--easy); color: #fff; border-color: var(--easy); }
+  .choice.incorrect { background: var(--hard); color: #fff; border-color: var(--hard); }
+  .choice.faded { opacity: 0.45; }
+  .choice.locked { cursor: default; }
+
+  /* ======= FEEDBACK ======= */
+  .feedback {
+    margin-top: 22px;
+    padding: 16px 18px;
+    border-radius: 4px;
+    background: #fffaf0;
+    border-left: 5px solid var(--accent);
+    display: none;
+  }
+  .feedback.shown { display: block; }
+  .verdict {
+    font-family: 'Anton', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .verdict.yes { color: var(--easy); }
+  .verdict.no { color: var(--hard); }
+  .src {
+    font-family: 'Special Elite', monospace;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 6px;
+  }
+
+  /* ======= NAV ======= */
+  .nav { display: flex; justify-content: flex-end; margin-top: 22px; }
+  .next-btn {
+    background: var(--ink);
+    color: var(--bg);
+    border: none;
+    padding: 12px 28px;
+    font-family: 'Anton', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    display: none;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .next-btn.shown { display: inline-block; }
+  .next-btn:hover { background: var(--accent-dark); transform: translateY(-1px); }
+
+  /* ======= RESULTS ======= */
+  .results { display: none; text-align: center; }
+  .results.active { display: block; }
+  .results .verdict-title {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(36px, 7vw, 56px);
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 6px;
+    line-height: 1;
+  }
+  .results .verdict-rank {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.16em;
+    color: var(--accent-dark);
+    margin-bottom: 22px;
+  }
+  .scoreboxes {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  .scorebox {
+    display: inline-block;
+    padding: 18px 28px;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 4px;
+    min-width: 150px;
+  }
+  .scorebox .big {
+    font-family: 'Anton', sans-serif;
+    font-size: 56px;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .scorebox .out-of {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .blurb {
+    max-width: 480px;
+    margin: 0 auto 22px;
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+  .breakdown {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  .breakdown > div {
+    background: var(--bg-card);
+    border: 2px solid var(--ink);
+    padding: 12px 18px;
+    border-radius: 4px;
+    min-width: 110px;
+  }
+  .breakdown strong {
+    display: block;
+    font-family: 'Anton', sans-serif;
+    font-size: 28px;
+    line-height: 1;
+  }
+  .breakdown span {
+    display: block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    margin-top: 4px;
+  }
+  .restart-btn {
+    background: var(--ink);
+    color: var(--bg);
+    border: none;
+    padding: 14px 32px;
+    font-family: 'Anton', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .restart-btn:hover { background: var(--accent-dark); transform: translateY(-2px); }
+
+  footer {
+    margin-top: 40px;
+    text-align: center;
+    font-family: 'Special Elite', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 0.1em;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 20px 14px 50px; }
+    .intro, .qcard { padding: 22px; box-shadow: 4px 4px 0 var(--ink); }
+    .qtext { font-size: 18px; }
+    .choice { padding: 12px 14px; font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div class="eyebrow">— A Family Trivia Challenge —</div>
+    <h1>Must See <span class="amp">TV</span> Comedies</h1>
+    <div class="subtitle">Thursday Night, All Night</div>
+    <p class="tagline">Thirty questions drawn at random from a bank of 430 across four legendary sitcoms. Score points, beat the clock — and try not to embarrass yourself.</p>
+    <div class="roster">
+      <span class="show-chip seinfeld">Seinfeld</span>
+      <span class="show-chip friends">Friends</span>
+      <span class="show-chip office">The Office</span>
+      <span class="show-chip parks">Parks &amp; Rec</span>
+    </div>
+  </header>
+
+  <!-- INTRO -->
+  <section class="intro" id="intro">
+    <h2>How it works</h2>
+    <p>Each round draws 30 random questions — balanced across all four shows (8 / 8 / 7 / 7, with which shows get the extras rotating each round) and across difficulty levels (10 Easy, 12 Medium, 8 Hard). After every answer you'll see the correct response and the episode it came from.</p>
+    <p>A timer counts up from the moment you begin; your final time is shown alongside your score, so the family can settle whose really the master of Thursday-night television.</p>
+    <div class="rules">
+      <div class="rule easy"><span class="pts">1</span><span class="label">Easy — 10 / round</span></div>
+      <div class="rule medium"><span class="pts">3</span><span class="label">Medium — 12 / round</span></div>
+      <div class="rule hard"><span class="pts">5</span><span class="label">Hard — 8 / round</span></div>
+    </div>
+    <p class="max-score">Max score per round: 86 points</p>
+    <p style="text-align:center; margin-top:18px;">
+      <button class="start-btn" id="startBtn">Begin the Quiz</button>
+    </p>
+  </section>
+
+  <!-- SCORE BAR -->
+  <div class="scorebar" id="scorebar" style="display:none;">
+    <div class="meta">Q <span id="qNum">1</span> / <span id="qTotal">30</span></div>
+    <div class="meta">Score: <span class="points" id="scoreNow">0</span> / <span id="scoreMax">86</span></div>
+    <div class="meta">Time: <span class="points" id="timerDisplay">0:00</span></div>
+    <div class="progress"><span id="progressBar"></span></div>
+  </div>
+
+  <!-- QUIZ -->
+  <section class="quiz-area" id="quizArea">
+    <div class="qcard" id="qcard">
+      <div class="qheader">
+        <div class="qnum" id="qLabel">Question 1</div>
+        <div class="pills">
+          <div class="pill" id="showPill">Seinfeld</div>
+          <div class="pill" id="qPill">Easy · 1 pt</div>
+        </div>
+      </div>
+      <div class="qtext" id="qText">Loading…</div>
+      <div class="choices" id="choices"></div>
+      <div class="feedback" id="feedback">
+        <div class="verdict" id="verdict"></div>
+        <div id="feedbackBody"></div>
+        <div class="src" id="srcLine"></div>
+      </div>
+      <div class="nav">
+        <button class="next-btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="results" id="results">
+    <div class="verdict-title" id="resultTitle">Must See Result</div>
+    <div class="verdict-rank" id="resultRank">— Verdict pending —</div>
+    <div class="scoreboxes">
+      <div class="scorebox">
+        <div class="big" id="finalScore">0</div>
+        <div class="out-of">out of <span id="finalMax">86</span></div>
+      </div>
+      <div class="scorebox">
+        <div class="big" id="finalTime">0:00</div>
+        <div class="out-of">total time</div>
+      </div>
+    </div>
+    <p class="blurb" id="resultBlurb"></p>
+    <div class="breakdown" id="breakdown"></div>
+    <button class="restart-btn" id="restartBtn">Play Again</button>
+  </section>
+
+  <footer>
+    No affiliation with NBC, Sony, Warner Bros., Universal, or any rights holder.
+    Trivia only — all character names and episode references belong to their respective owners.
+  </footer>
+</div>
+
+<!-- Question bank -->
+<script src="questions.js"></script>
+
+<script>
+  // ────────────────────────────────────────────
+  //  STATE
+  // ────────────────────────────────────────────
+  let state = {
+    order: [],
+    idx: 0,
+    score: 0,
+    answers: [],
+    started: false,
+    startTime: 0,
+    elapsedMs: 0,
+    timerInterval: null,
+    currentCorrectIdx: 0
+  };
+
+  // Round structure: 10 easy + 12 medium + 8 hard = 30 questions, max 86 points
+  const ROUND_EASY = 10;
+  const ROUND_MEDIUM = 12;
+  const ROUND_HARD = 8;
+  const ROUND_TOTAL = ROUND_EASY + ROUND_MEDIUM + ROUND_HARD; // 30
+  const ROUND_MAX_SCORE = ROUND_EASY * 1 + ROUND_MEDIUM * 3 + ROUND_HARD * 5; // 86
+  const maxScore = ROUND_MAX_SCORE;
+
+  const SHOWS = ['seinfeld', 'friends', 'office', 'parks'];
+
+  // ────────────────────────────────────────────
+  //  UTILITIES
+  // ────────────────────────────────────────────
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function formatTime(ms) {
+    const totalSec = Math.floor(ms / 1000);
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function startTimer() {
+    state.startTime = Date.now();
+    state.elapsedMs = 0;
+    if (state.timerInterval) clearInterval(state.timerInterval);
+    state.timerInterval = setInterval(updateTimer, 250);
+    updateTimer();
+  }
+
+  function updateTimer() {
+    state.elapsedMs = Date.now() - state.startTime;
+    const el = document.getElementById('timerDisplay');
+    if (el) el.textContent = formatTime(state.elapsedMs);
+  }
+
+  function stopTimer() {
+    if (state.timerInterval) {
+      clearInterval(state.timerInterval);
+      state.timerInterval = null;
+    }
+    state.elapsedMs = Date.now() - state.startTime;
+  }
+
+  // ────────────────────────────────────────────
+  //  ROUND BUILDER
+  // ────────────────────────────────────────────
+  // Each round: 30 questions = 10E + 12M + 8H
+  // Split across 4 shows: two get 8 questions, two get 7
+  //   - 8-allocation per show: 3E + 3M + 2H = 8
+  //   - 7-allocation per show: 2E + 3M + 2H = 7
+  // Totals: 10E + 12M + 8H ✓
+  //
+  // Pick WHICH two shows get the 8 randomly each round (6 possible patterns),
+  // so over many rounds each show averages out perfectly.
+  function buildOrder() {
+    // Pick two random shows to be "eights" and two to be "sevens"
+    const shuffledShows = shuffle(SHOWS);
+    const eightShows = shuffledShows.slice(0, 2);
+    const sevenShows = shuffledShows.slice(2);
+
+    const allocation = {};
+    eightShows.forEach(s => { allocation[s] = { easy: 3, medium: 3, hard: 2 }; });
+    sevenShows.forEach(s => { allocation[s] = { easy: 2, medium: 3, hard: 2 }; });
+
+    // Draw from each show's pool for each difficulty
+    const drawn = [];
+    SHOWS.forEach(show => {
+      ['easy', 'medium', 'hard'].forEach(diff => {
+        const pool = QUESTIONS.filter(q => q.show === show && q.difficulty === diff);
+        const picks = shuffle(pool).slice(0, allocation[show][diff]);
+        drawn.push(...picks);
+      });
+    });
+
+    // Shuffle final order so shows + difficulties mix throughout the round
+    return shuffle(drawn);
+  }
+
+  // ────────────────────────────────────────────
+  //  QUIZ FLOW
+  // ────────────────────────────────────────────
+  function startQuiz() {
+    state.order = buildOrder();
+    state.idx = 0;
+    state.score = 0;
+    state.answers = [];
+    state.started = true;
+
+    document.getElementById('intro').style.display = 'none';
+    document.getElementById('results').classList.remove('active');
+    document.getElementById('scorebar').style.display = 'flex';
+    document.getElementById('quizArea').classList.add('active');
+    document.getElementById('qTotal').textContent = state.order.length;
+    document.getElementById('scoreMax').textContent = maxScore;
+    document.getElementById('finalMax').textContent = maxScore;
+
+    startTimer();
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const q = state.order[state.idx];
+
+    // Update scorebar
+    document.getElementById('qNum').textContent = state.idx + 1;
+    document.getElementById('scoreNow').textContent = state.score;
+    document.getElementById('progressBar').style.width = ((state.idx) / state.order.length * 100) + '%';
+
+    // Update question header
+    document.getElementById('qLabel').textContent = 'Question ' + (state.idx + 1);
+
+    const showPill = document.getElementById('showPill');
+    showPill.className = 'pill ' + q.show;
+    showPill.textContent = q.showLabel;
+
+    const pill = document.getElementById('qPill');
+    pill.className = 'pill ' + q.difficulty;
+    pill.textContent = q.difficulty.charAt(0).toUpperCase() + q.difficulty.slice(1) + ' · ' + q.points + ' pt' + (q.points > 1 ? 's' : '');
+
+    document.getElementById('qText').textContent = q.q;
+
+    // Shuffle the choices for this question so the correct answer
+    // doesn't always land on A. Track the new position of the correct answer.
+    const order = shuffle([0, 1, 2, 3]);
+    const displayChoices = order.map(function (origIdx) { return q.choices[origIdx]; });
+    state.currentCorrectIdx = order.indexOf(q.answer);
+
+    // Render choices
+    const choicesEl = document.getElementById('choices');
+    choicesEl.innerHTML = '';
+    const labels = ['A', 'B', 'C', 'D'];
+    displayChoices.forEach((choice, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'choice';
+      btn.innerHTML = '<span class="marker">' + labels[i] + '</span><span>' + choice + '</span>';
+      btn.addEventListener('click', () => handleAnswer(i, btn));
+      choicesEl.appendChild(btn);
+    });
+
+    document.getElementById('feedback').classList.remove('shown');
+    document.getElementById('nextBtn').classList.remove('shown');
+  }
+
+  function handleAnswer(selectedIdx, btn) {
+    const q = state.order[state.idx];
+    const correctIdx = state.currentCorrectIdx;
+    const allChoices = document.querySelectorAll('.choice');
+    const correct = selectedIdx === correctIdx;
+
+    allChoices.forEach((c, i) => {
+      c.classList.add('locked');
+      if (i === correctIdx) c.classList.add('correct');
+      else if (i === selectedIdx) c.classList.add('incorrect');
+      else c.classList.add('faded');
+    });
+
+    if (correct) state.score += q.points;
+    state.answers.push({ id: q.id, show: q.show, correct: correct, points: correct ? q.points : 0 });
+
+    const verdict = document.getElementById('verdict');
+    if (correct) {
+      verdict.className = 'verdict yes';
+      verdict.textContent = '✓ Correct — +' + q.points + ' pt' + (q.points > 1 ? 's' : '');
+    } else {
+      verdict.className = 'verdict no';
+      verdict.textContent = '✗ Incorrect — the answer is ' + ['A','B','C','D'][correctIdx];
+    }
+
+    document.getElementById('srcLine').textContent = 'Source: ' + q.episode;
+    document.getElementById('feedback').classList.add('shown');
+    document.getElementById('scoreNow').textContent = state.score;
+    document.getElementById('nextBtn').classList.add('shown');
+  }
+
+  function nextQuestion() {
+    state.idx++;
+    if (state.idx >= state.order.length) {
+      showResults();
+    } else {
+      renderQuestion();
+      document.getElementById('qcard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function showResults() {
+    stopTimer();
+
+    document.getElementById('quizArea').classList.remove('active');
+    document.getElementById('results').classList.add('active');
+    document.getElementById('scorebar').style.display = 'none';
+
+    document.getElementById('finalScore').textContent = state.score;
+    document.getElementById('finalTime').textContent = formatTime(state.elapsedMs);
+
+    const pct = state.score / maxScore;
+    const rank = getRank(pct);
+    document.getElementById('resultTitle').textContent = rank.title;
+    document.getElementById('resultRank').textContent = rank.rank;
+    document.getElementById('resultBlurb').textContent = rank.blurb;
+
+    // Breakdown by show — interesting in the combined version
+    const byShow = { seinfeld: { right: 0, total: 0, label: 'Seinfeld' },
+                     friends: { right: 0, total: 0, label: 'Friends' },
+                     office: { right: 0, total: 0, label: 'Office' },
+                     parks: { right: 0, total: 0, label: 'Parks' } };
+    state.order.forEach((q, i) => {
+      byShow[q.show].total++;
+      if (state.answers[i] && state.answers[i].correct) byShow[q.show].right++;
+    });
+    document.getElementById('breakdown').innerHTML = SHOWS.map(s =>
+      '<div><strong>' + byShow[s].right + ' / ' + byShow[s].total + '</strong><span>' + byShow[s].label + '</span></div>'
+    ).join('');
+  }
+
+  function getRank(pct) {
+    if (pct >= 0.95) return { title: "Must See Master", rank: 'TIER S · Thursday-night legend', blurb: "Astonishing. You know all four shows better than the writers' rooms did. The remote is yours." };
+    if (pct >= 0.80) return { title: "Couch Cushion Royalty", rank: 'TIER A · Diehard fan', blurb: "Seriously strong across all four shows. You earned the good spot on the couch." };
+    if (pct >= 0.65) return { title: "Pivot! Pivot!", rank: 'TIER B · Confident rewatcher', blurb: "You know the bits. A few deep cuts got away from you, but the highlights are solid." };
+    if (pct >= 0.50) return { title: "Casual Viewer", rank: 'TIER C · You watched at someone else\'s house', blurb: "You caught the big moments. Maybe time for a full rewatch of one of the four." };
+    if (pct >= 0.30) return { title: "That's a Lot of TV", rank: 'TIER D · Wait, you saw which one?', blurb: "Some moments stuck, but most slipped past. Streaming awaits." };
+    return { title: "TV Off Tonight", rank: 'TIER F · Were you doing the dishes?', blurb: "It happens to the best of us. The good news: hundreds of episodes are out there waiting." };
+  }
+
+  // ────────────────────────────────────────────
+  //  WIRE UP
+  // ────────────────────────────────────────────
+  document.getElementById('startBtn').addEventListener('click', startQuiz);
+  document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+  document.getElementById('restartBtn').addEventListener('click', startQuiz);
+</script>
+</body>
+</html>
